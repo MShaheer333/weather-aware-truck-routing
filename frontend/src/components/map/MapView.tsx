@@ -31,6 +31,8 @@ export function MapView({ result, selectedId, onSelect, loading }: Props) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url={import.meta.env.VITE_TILE_URL ?? "https://tile.openstreetmap.org/{z}/{x}/{y}.png"}
           maxZoom={19}
+          // The server sends `Referrer-Policy: same-origin`, which would strip the Referer that OSM's tile policy requires.
+          referrerPolicy="strict-origin-when-cross-origin"
         />
         {result && (
           <>
